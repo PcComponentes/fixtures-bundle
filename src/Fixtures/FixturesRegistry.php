@@ -14,7 +14,7 @@ final class FixturesRegistry implements \JsonSerializable
 
     public function addFixture(Fixture $fixture): void
     {
-        $this->registry[get_class($fixture)] = new FixtureOfOneExecution($fixture);
+        $this->registry[$fixture::class] = new FixtureOfOneExecution($fixture);
     }
 
     public function execute(): void

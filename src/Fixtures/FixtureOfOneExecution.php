@@ -6,11 +6,9 @@ namespace PcComponentes\FixturesBundle\Fixtures;
 final class FixtureOfOneExecution implements Fixture, \JsonSerializable
 {
     private bool $isLoaded;
-    private Fixture $fixture;
 
-    public function __construct(Fixture $fixture)
+    public function __construct(private Fixture $fixture)
     {
-        $this->fixture = $fixture;
         $this->isLoaded = false;
     }
 
