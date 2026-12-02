@@ -1,35 +1,50 @@
 {
-  "name": "pccomponentes/fixtures-bundle",
-  "description": "Fixtures Bundle for Symfony",
-  "license": "MIT",
-  "type": "symfony-bundle",
-  "authors": [
-    {
-      "name": "Aarón Bernabeu Rodríguez",
-      "email": "3294776+AaronBernabeu@users.noreply.github.com"
+    "name": "pccomponentes/fixtures-bundle",
+    "description": "Fixtures Bundle for Symfony",
+    "license": "MIT",
+    "type": "symfony-bundle",
+    "authors": [
+        {
+            "name": "Aarón Bernabeu Rodríguez",
+            "email": "3294776+AaronBernabeu@users.noreply.github.com"
+        },
+        {
+            "name": "Zoilo Mora",
+            "email": "4701956+zoilomora@users.noreply.github.com"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "PcComponentes\\FixturesBundle\\": "src/"
+        }
     },
-    {
-      "name": "Zoilo Mora",
-      "email": "4701956+zoilomora@users.noreply.github.com"
+    "autoload-dev": {
+        "psr-4": {
+            "PcComponentes\\FixturesBundle\\Tests\\": "tests/"
+        }
+    },
+    "require": {
+        "ext-json": "*",
+        "php": "^8.3",
+        "symfony/http-kernel": "^5.4 || ^6.4 || ^7.4 || ^8.1",
+        "symfony/dependency-injection": "^5.4 || ^6.4 || ^7.4 || ^8.1",
+        "symfony/config": "^5.4 || ^6.4 || ^7.4 || ^8.1"
+    },
+    "require-dev": {
+        "pccomponentes/coding-standard": "^3.3.5",
+        "phpro/grumphp-shim": "^2.27.2",
+        "phpstan/phpstan": "^2.3",
+        "phpunit/phpunit": "^13.0"
+    },
+    "scripts": {
+        "post-install-cmd": "@install-hooks",
+        "post-update-cmd": "@install-hooks",
+        "install-hooks": "if [ \"$COMPOSER_DEV_MODE\" = 1 ] && [ -e .git ]; then vendor/bin/grumphp git:init; fi"
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true,
+            "phpro/grumphp-shim": false
+        }
     }
-  ],
-  "autoload": {
-    "psr-4": {
-      "PcComponentes\\FixturesBundle\\": "src/"
-    }
-  },
-  "require": {
-    "ext-json": "*",
-    "php": "^7.4|^8.0",
-    "symfony/http-kernel": "^4.4|^5.0|^6.0|^7.0",
-    "symfony/dependency-injection": "^4.4|^5.0|^6.0|^7.0"
-  },
-  "require-dev": {
-    "pccomponentes/coding-standard": "^1.1"
-  },
-  "config": {
-    "allow-plugins": {
-      "dealerdirect/phpcodesniffer-composer-installer": true
-    }
-  }
 }

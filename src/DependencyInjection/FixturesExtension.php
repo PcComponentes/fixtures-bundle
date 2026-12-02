@@ -10,9 +10,9 @@ use Symfony\Component\DependencyInjection\Extension\Extension;
 
 final class FixturesExtension extends Extension
 {
-    public const PCCOM_FIXTURE_TAG = 'pccom.fixture';
+    public const string PCCOM_FIXTURE_TAG = 'pccom.fixture';
 
-    public function load(array $configs, ContainerBuilder $container)
+    public function load(array $configs, ContainerBuilder $container): void
     {
         $container->register(FixturesRegistry::class, FixturesRegistry::class);
 
